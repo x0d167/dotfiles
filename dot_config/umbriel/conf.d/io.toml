@@ -1,0 +1,57 @@
+
+[output."BOE 0x0A3B"]
+mode = "2560x1600@240"
+position = [0, 1440]
+scale = 1.0
+vrr = "disabled"
+hdr = "auto"
+workspaces = "global"
+workspace_axis = "vertical"
+
+[output."LG Electronics LG ULTRAGEAR+ 312NTDVCQ138"]
+mode = "3440x1440@144"
+position = [0, 0]
+scale = 1.0
+vrr = "disabled"
+hdr = "auto"
+workspaces = "global"
+workspace_axis = "vertical"
+focus_at_startup = true
+
+[input]
+middle_click_paste = false
+
+[input.keyboard]
+layout = "us"
+variant = ""
+options = ""
+model = ""
+repeat_rate = 25
+repeat_delay = 600
+numlock_toggle = true
+track_layout = "global"
+
+[input.touchpad]
+tap = true
+natural_scroll = false
+left_handed = false
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+sensitivity = 0.0
+
+# [input.tablet]
+# enabled = true
+# map_to_output = "DP-1"
+# map_to_focused_output = false
+# map_to_focused_window = false
+# left_handed = false
+# calibration_matrix = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
+
+[input.focus]
+follows_mouse = "sloppy"

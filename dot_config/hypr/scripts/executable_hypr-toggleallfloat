@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+# Toggle all windows in workspace to float
+hyprctl dispatch workspaceopt allfloat 
+
+# Notify user of toggle
+notify-send "Windows on this workspace toggled to floating/tiling"

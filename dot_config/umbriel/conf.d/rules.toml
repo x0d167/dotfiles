@@ -1,0 +1,151 @@
+# ==============================================================================
+# Window & Layer Rules (Cleaned & Translated)
+# Inspect live window app_ids/titles with: umbriel windows
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# LAYER RULES (Noctalia + Vicinae)
+# ------------------------------------------------------------------------------
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^vicinae$"
+blur = true
+dim_behind = 0.5              # [ALT] Optional backdrop dim when Vicinae opens
+
+# ------------------------------------------------------------------------------
+# SYSTEM & PORTAL DIALOGS
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev\\.noctalia\\.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^xdg-desktop-portal-gtk$"
+default_floating = true
+
+[[window_rule]]
+match.title = "^([Oo]pen [Ff]ile|[Ss]ave|[Ss]ave [Aa]s|[Ee]xport|[Ii]mport|[Cc]hoose [Ff]ile|[Rr]ename|.*[Pp]roperties.*)$"
+default_floating = true
+
+# ------------------------------------------------------------------------------
+# SECURITY & SCREENCAST PRIVACY
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^1[pP]assword$"
+default_floating = true
+block_capture = true            # Equivalent to Hyprland no_screen_share = true
+
+# Bitwarden extension popups in Zen/Firefox (replaces your Lua window.title hook)
+[[window_rule]]
+match.title = "(Extension: \\(Bitwarden|Bitwarden Password Manager)"
+default_floating = true
+default_floating_size_px = { width = 500, height = 600 }
+
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#40C057FF"
+border_color_unfocused = "#40C057FF"
+
+# ------------------------------------------------------------------------------
+# PICTURE-IN-PICTURE
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_pinned = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+default_floating_size_px = { width = 600, height = 338 }
+border_width = 0
+
+# ------------------------------------------------------------------------------
+# UTILITIES & FLOATING APPS
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^floating-update$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 800 }
+
+[[window_rule]]
+match.app_id = "^(blueman-manager|org\\.pulseaudio\\.pavucontrol)$"
+default_floating = true
+default_floating_size_px = { width = 500, height = 400 }
+
+[[window_rule]]
+match.app_id = "^(imv|org\\.kde\\.gwenview|signal)$"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 800 }
+
+[[window_rule]]
+match.app_id = "^org\\.mozilla\\.thunderbird_esr$"
+match.title = "^Write"
+default_floating = true
+
+# ------------------------------------------------------------------------------
+# FILE MANAGERS
+# (Note: If using the Mod+E scratchpad option, move dolphin/luciole to scratchpads.toml)
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^(org\\.gnome\\.Nautilus|org\\.kde\\.dolphin|luciole)$"
+default_floating = true
+default_floating_size_px = { width = 1200, height = 800 }
+
+# ------------------------------------------------------------------------------
+# WORKSPACE ASSIGNMENTS & VMs
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^virt-manager$"
+default_workspace = "3"
+allow_shortcuts_inhibit = false # Keeps Umbriel keybinds working inside VM consoles
+
+# ------------------------------------------------------------------------------
+# TERMINALS, BROWSERS & GAMING
+# ------------------------------------------------------------------------------
+[[window_rule]]
+match.app_id = "^com\\.mitchellh\\.ghostty$"
+touchpad_scroll_factor = 0.2
+
+# Force Chromium PWAs/apps to tile (replaces your chromium-based-browser tile=true workaround)
+[[window_rule]]
+match.app_id = "^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)$"
+default_floating = false
+
+# Chrome PWAs (Oryx ZSA + custom hashes)
+[[window_rule]]
+match.app_id = "^chrome-(configure\\.zsa\\.io__voyager_layouts_default_latest_0-Default|dnfpoenibinnbbckgbhendmlljoobcfg-Default|npohjiicjkdgpklifclfkafodaegmlnl-Default)$"
+default_floating = true
+default_floating_size_px = { width = 1412, height = 1067 }
+
+# Gaming & Steam
+[[window_rule]]
+match.app_id = "^com\\.libretro\\.RetroArch$"
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Steam$"
+default_floating_size_px = { width = 1100, height = 700 }
+
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^Friends List$"
+default_floating_size_px = { width = 460, height = 800 }

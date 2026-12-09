@@ -1,0 +1,124 @@
+########################################
+#  SHELL & APPEARANCE SETTINGS
+########################################
+
+shell-integration-features = cursor, sudo, title, ssh-env, ssh-terminfo, path
+
+background-opacity = 0.87
+window-decoration = auto 
+window-height = 700
+window-width = 950
+window-save-state = default
+window-padding-x = 2   
+window-padding-y = 2
+window-padding-balance = true 
+
+# Shell behavior
+command = /usr/sbin/fish
+# shell-integration: leave at default "detect" (fish + nested bash both work)
+
+# Tab bar — Ghostty has no powerline styling; "hidden" = only show when >1 tab
+# (this matches your tab_bar_min_tabs 2)
+window-show-tab-bar = auto
+gtk-tabs-location = bottom
+gtk-toolbar-style = flat
+gtk-titlebar-style = native
+gtk-wide-tabs = false
+
+theme = noctalia
+
+########################################
+#  CURSOR & FONT SETTINGS
+########################################
+
+cursor-style = block
+cursor-style-blink = true
+
+font-family = CaskaydiaMono Nerd Font
+font-size = 14.0
+
+custom-shader = shaders/cursor/boo-cursor.glsl
+custom-shader-animation = always
+
+########################################
+#  SCROLLBACK & SELECTION SETTINGS
+########################################
+
+# NOTE: scrollback-limit is in BYTES, not lines (default 10,000,000)
+scrollback-limit = 50000000
+selection-word-chars = "	'\"│`|;,()[]{}<>$"
+
+########################################
+#  INPUT & MOUSE SETTINGS
+########################################
+
+mouse-hide-while-typing = true
+
+########################################
+#  TERMINAL TYPE
+########################################
+
+# kitty used xterm-kitty; Ghostty's equivalent is its own terminfo:
+term = xterm-ghostty
+
+########################################
+#  NOTIFICATIONS & CLOSE BEHAVIOR
+########################################
+
+# Audio bell is already off by default in Ghostty; kitty's invisible
+# cmd-finish notification has no direct equivalent.
+confirm-close-surface = false
+app-notifications = true
+bell-features = no-system, no-audio, no-title, no-border, attention
+
+########################################
+#  KEYBINDINGS — CLIPBOARD
+########################################
+
+keybind = ctrl+shift+s=paste_from_selection
+keybind = shift+insert=paste_from_selection
+
+########################################
+#  KEYBINDINGS — FONT SIZE
+########################################
+
+keybind = ctrl+shift+up=increase_font_size:1
+keybind = ctrl+shift+down=decrease_font_size:1
+keybind = ctrl+shift+backspace=reset_font_size
+
+########################################
+#  KEYBINDINGS — SCROLLING (ALT-BASED)
+########################################
+
+keybind = alt+k=scroll_page_lines:-1
+keybind = alt+j=scroll_page_lines:1
+keybind = alt+page_up=scroll_page_up
+keybind = alt+page_down=scroll_page_down
+keybind = alt+home=scroll_to_top
+keybind = alt+end=scroll_to_bottom
+keybind = alt+h=write_scrollback_file:open,plain
+
+########################################
+#  KEYBINDINGS — WINDOWS / SPLITS
+########################################
+
+# Kitty "windows" are Ghostty "splits"; kitty "os windows" are Ghostty "windows"
+keybind = super+alt+n=new_window
+keybind = ctrl+shift+enter=new_split:auto
+keybind = ctrl+shift+w=close_surface
+keybind = ctrl+shift+]=goto_split:next
+keybind = ctrl+shift+[=goto_split:previous
+keybind = ctrl+shift+`=toggle_split_zoom
+
+########################################
+#  KEYBINDINGS — TABS
+########################################
+
+keybind = ctrl+shift+right=next_tab
+keybind = ctrl+shift+left=previous_tab
+keybind = ctrl+shift+t=new_tab
+keybind = ctrl+shift+q=close_tab
+keybind = ctrl+shift+.=move_tab:1
+keybind = ctrl+shift+,=move_tab:-1
+# tab numbering: kitty's first_window..tenth_window work for TABS in Ghostty:
+# keybind = ctrl+shift+one=goto_tab:1  ... etc. (splits can't be numbered)

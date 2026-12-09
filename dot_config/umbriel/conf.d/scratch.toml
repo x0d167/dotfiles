@@ -1,0 +1,41 @@
+# ==============================================================================
+# Named Scratchpads (Replaces Hyprland special:magic + pyprland)
+# ==============================================================================
+
+[[scratchpad]]
+name = "magic"
+
+[[scratchpad]]
+name = "btop"
+spawn_when_empty = "kitty --class btop-scratchpad -e btop"
+hide_when_empty = true
+
+[[scratchpad]]
+name = "signal"
+spawn_when_empty = "signal"
+hide_when_empty = true
+
+
+# Optional: Uncomment if testing Mod+E scratchpad toggle for Luciole/Dolphin
+[[scratchpad]]
+name = "files"
+spawn_when_empty = "luciole"
+hide_when_empty = true
+
+# Optional: Uncomment if testing Mod+Slash native scratchpad terminal
+[[scratchpad]]
+name = "term"
+spawn_when_empty = "kitty --class term-scratchpad"
+hide_when_empty = true
+
+# Window rules to route spawned apps into their named scratchpads
+[[window_rule]]
+match.app_id = "^btop-scratchpad$"
+default_scratchpad = "btop"
+default_floating_size_px = { width = 1200, height = 800 }
+
+
+[[window_rule]]
+match.app_id = "^luciole$"
+default_scratchpad = "files"
+default_floating_size_px = { width = 1100, height = 750 }

@@ -1,0 +1,88 @@
+engine = "parakeet"
+
+[whisper]
+model = "base.en"
+mode = "local"
+language = "auto"
+translate = false
+flash_attention = false
+on_demand_loading = false
+gpu_isolation = false
+eager_processing = false
+
+[parakeet]
+model = "parakeet-tdt-0.6b-v3-int8"
+on_demand_loading = false
+streaming = false
+
+[audio]
+device = "default"
+max_duration_secs = 120
+pause_media = false
+duck_media = true
+duck_media_volume_percent = 29
+duck_media_fade_ms = 150
+
+[audio.feedback]
+enabled = true
+theme = "subtle"
+volume = 0.3999999761581421
+
+[output]
+mode = "paste"
+fallback_to_clipboard = true
+auto_submit = false
+shift_enter_newlines = true
+pre_type_delay_ms = 0
+
+[output.notification]
+on_recording_start = false
+on_recording_stop = true
+on_transcription = true
+show_engine_icon = false
+
+[vad]
+enabled = true
+backend = "auto"
+threshold = 0.5
+
+[hotkey]
+key = "F13"
+mode = "push_to_talk"
+enabled = true
+
+[text]
+spoken_punctuation = true
+smart_auto_submit = true
+
+[meeting]
+enabled = false
+
+[meeting.diarization]
+enabled = false
+
+[meeting.audio]
+source = "mic"
+
+[osd]
+enabled = true
+frontend = "quickshell"
+style = "aegis-hud"
+layout = "compact"
+position = "bottom-center"
+width_px = 400
+height_px = 48
+margin_px = 24
+top_margin = 0.85
+opacity = 0.95
+waveform_window_secs = 3.0
+peak_decay_db_per_sec = 6.0
+waveform_gain = 10.0
+
+[status]
+icon_theme = "emoji"
+
+[cohere]
+model = "cohere-transcribe-int8"
+language = "en"
+on_demand_loading = false

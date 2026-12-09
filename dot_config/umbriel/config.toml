@@ -1,0 +1,15 @@
+# Includes
+
+# Optional split configuration
+[include]
+files = [
+  "conf.d/appearance.toml",
+  "conf.d/binds.toml",
+  "conf.d/general.toml",
+  "conf.d/io.toml",
+  "conf.d/rules.toml",
+  "conf.d/scratch.toml",
+]
+
+[include.optional]
+files = ["noctalia.toml"]

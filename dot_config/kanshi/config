@@ -1,0 +1,9 @@
+profile home-dock {
+    output "eDP-1" disable
+    output "LG Electronics LG ULTRAGEAR+ 312NTDVCQ138" enable mode 3440x1440@143.97Hz position 0,0 scale 1
+}
+
+profile no-dock {
+    output "eDP-1" enable mode 2560x1600@240.00Hz scale 1
+}
+
