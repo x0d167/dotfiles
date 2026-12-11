@@ -1,7 +1,15 @@
-
-[output."BOE 0x0A3B"]
+[output."BOE 0x0A3B (eDP-1)"]
 mode = "2560x1600@240"
 position = [0, 1440]
+scale = 1.0
+vrr = "disabled"
+hdr = "auto"
+workspaces = "global"
+workspace_axis = "vertical"
+
+[output."BOE NV122WUM-N42 (eDP-1)"]
+mode = "1920x1200@60"
+position = [0, 0]
 scale = 1.0
 vrr = "disabled"
 hdr = "auto"
@@ -17,6 +25,16 @@ hdr = "auto"
 workspaces = "global"
 workspace_axis = "vertical"
 focus_at_startup = true
+
+[input.cursor]
+theme = "Bibata-Modern-Classic"
+size = 24
+hardware_cursor = true
+follows_focus = false
+warp_on_open = false
+hide_when_typing = false
+hide_timeout_ms = 0
+hide_on_touch = true
 
 [input]
 middle_click_paste = false

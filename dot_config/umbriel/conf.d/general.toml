@@ -7,9 +7,9 @@ autostart = [
   # "/usr/bin/voxtype -q daemon",
 ]
 mod_key = "Super"
-xwayland = true
+xwayland = false
 xwayland_native_resolution = false
-xwayland_xsettings = true
+xwayland_xsettings = false
 xwayland_primary_output = ""
 nvidia_sync_workaround = true
 show_cheatsheet = false

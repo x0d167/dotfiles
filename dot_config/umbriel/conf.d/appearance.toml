@@ -3,9 +3,17 @@
 # ==============================================================================
 
 [layout]
-mode = "dwindle"                     # Matches your Hyprland default; workspaces 1-3 override to scrolling below
-extent_presets = [0.333, 0.5, 0.667]
+mode = "dwindle"                          # Matches your Hyprland default; workspaces 1-3 override to scrolling below
+client_maximize = "edges"
+extent_presets = [0.333, 0.5, 0.667, 1.0]
 gap = 6
+new_exits_fullscreen = ["all"]
+
+[layout.struts]
+left = 1
+right = 1
+top = 0
+bottom = 0
 
 [layout.scrolling]
 default_extent_fraction = 0.5
@@ -23,6 +31,19 @@ position = "left"
 default_width_fraction = 0.55
 new_on_top = true
 new_becomes_master = false
+
+[layout.stacking]
+drop_zones = true
+
+[layout.stacking.drop_zone_actions]
+left = "region"
+right = "region"
+top = "maximize"
+bottom = "region"
+top_left = "region"
+top_right = "region"
+bottom_left = "region"
+bottom_right = "region"
 
 [appearance.blur]
 radius = 3 # Umbriel default; increase to ~6-8 to approximate Hyprland blur size=10/passes=2
@@ -51,3 +72,7 @@ layout.mode = "scrolling"
 [[workspace]]
 name = "3"
 layout.mode = "scrolling"
+
+[[workspace]]
+name = "4"
+layout.mode = "stacking"

@@ -15,9 +15,6 @@
 "Mod+G" = "overview-toggle"
 "Mod+Alt+K" = { action = "cheatsheet-toggle", repeat = false }
 
-# 1:1 translation (using pkill -x so shell wrapper doesn't self-kill; swap dolphin -> luciole as needed)
-# "Mod+E" = { action = "spawn pkill -x dolphin || dolphin", repeat = false }
-# [ALT] Native Named Scratchpad toggle (preserves tabs/state; see scratchpads.toml below):
 "Mod+E" = { action = "scratchpad-toggle files", repeat = false }
 
 "F13" = { action = "spawn voxtype record toggle", repeat = false }
@@ -27,23 +24,9 @@
 # ------------------------------------------------------------------------------
 "Mod+Q" = { action = "window-kill", repeat = false }
 "Mod+W" = { action = "window-close", repeat = false }
-"Ctrl+Alt+F" = { action = "window-toggle-fullscreen", repeat = false }
 
-# Note: Umbriel has no Hyprland-style "pseudo-tile"; closest native equivalents:
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
-# [ALT] Center floating window or cycle column width preset:
-# "Mod+P" = { action = "window-center", repeat = false }
-
-# "Mod+Slash" = { action = "spawn kitten quick-access-terminal", repeat = false }
-# [ALT] Native Umbriel scratchpad terminal (works across any terminal, no kitten overlay needed):
-"Mod+Slash" = { action = "scratchpad-toggle term", repeat = false }
 
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
-
-# Note: Umbriel has no single action to float ALL windows on a workspace simultaneously.
-# Closest native equivalent: toggle focus between tiled and floating layers (or switch layout to stacking):
-# "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
-# [ALT] Toggle workspace between scrolling/dwindle and full floating (stacking) mode:
 "Mod+Shift+V" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
 
 # Focus windows
@@ -57,19 +40,14 @@
 "Mod+Down" = "window-focus-down"
 
 # Swap / Move windows
-# "Mod+Shift+H" = "window-swap-left"
-# "Mod+Shift+L" = "window-swap-right"
+"Mod+Shift+H" = "window-swap-left"
+"Mod+Shift+L" = "window-swap-right"
 "Mod+Shift+K" = "window-swap-up"
 "Mod+Shift+J" = "window-swap-down"
-# "Mod+Shift+Left" = "window-swap-left"
-# "Mod+Shift+Right" = "window-swap-right"
+"Mod+Shift+Left" = "window-swap-left"
+"Mod+Shift+Right" = "window-swap-right"
 "Mod+Shift+Up" = "window-swap-up"
 "Mod+Shift+Down" = "window-swap-down"
-# [ALT] In scrolling layout, column-move / window-consume-or-expel is often more natural than swap:
-"Mod+Shift+H" = "window-consume-or-expel-left"
-"Mod+Shift+L" = "window-consume-or-expel-right"
-"Mod+Shift+Left" = "window-consume-or-expel-left"
-"Mod+Shift+Right" = "window-consume-or-expel-right"
 
 # Cycle windows
 "Alt+Escape" = "window-focus-next"
@@ -78,11 +56,10 @@
 # DYNAMIC / LAYOUT-AWARE BINDS (Consolidated)
 # Umbriel's extent actions automatically adapt to Scrolling, Dwindle, and Master!
 # ------------------------------------------------------------------------------
+"Ctrl+Alt+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-
-# Note: No direct "fit all" in Umbriel; closest is cycling column extent presets (e.g. 0.333, 0.5, 0.667)
 "Mod+Alt+F" = { action = "window-cycle-primary-extent", repeat = false }
+"Mod+Shift+F" = { action = "window-cycle-primary-extent-back", repeat = false }
 
 # Unified Resize Submap (replaces separate colresize + resize submaps in binds.lua)
 "Mod+R" = { action = "submap resize", repeat = false }
@@ -136,37 +113,22 @@
 "Mod+Shift+8" = "window-move-to-workspace 8 --create"
 "Mod+Shift+9" = "window-move-to-workspace 9 --create"
 
-# Special workspace (magic) -> Umbriel Scratchpad
-"Mod+X" = { action = "scratchpad-toggle magic", repeat = false }
-"Mod+Shift+X" = { action = "window-move-to-scratchpad magic", repeat = false }
-
 # Scroll wheel workspace switching
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
-# [ALT] In scrolling layout, wheeling horizontally across columns is often smoother:
-# "Mod+WheelDown" = "window-focus-right"
-# "Mod+WheelUp" = "window-focus-left"
 
 # ------------------------------------------------------------------------------
 # SYSTEM CONTROL & MULTIMEDIA
 # ------------------------------------------------------------------------------
-# Note: Umbriel auto-reloads on save, and has no pypr daemon needed
 "Mod+Ctrl+R" = { action = "config-reload", repeat = false }
 
 "XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
 "XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
-# [ALT] Route through Noctalia IPC for on-screen volume OSDs:
-# "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-# "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-# "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
 
 "XF86MonBrightnessUp" = { action = "spawn brightnessctl -e4 -n2 set 5%+", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn brightnessctl -e4 -n2 set 5%-", allow_when_locked = true }
-# [ALT] Route through Noctalia IPC for on-screen brightness OSDs:
-# "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-# "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 "XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
 "XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
@@ -182,9 +144,9 @@
 "Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Alt+W" = { action = "spawn kwepaperpicker toggle", repeat = false }
 "Mod+Alt+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
+# "Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
 # [ALT] Native Umbriel live window spread overview:
-# "Alt+Tab" = { action = "overview-toggle spread", repeat = false }
+"Alt+Tab" = { action = "overview-toggle spread", repeat = false }
 
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
@@ -193,8 +155,11 @@
 # PYPR SCRATCHPADS -> NATIVE UMBRIEL NAMED SCRATCHPADS
 # (Replaces pyprland completely; configured in scratchpads.toml below)
 # ------------------------------------------------------------------------------
+"Mod+X" = { action = "scratchpad-toggle magic", repeat = false }
+"Mod+Shift+X" = { action = "window-move-to-scratchpad magic", repeat = false }
 "Mod+Alt+B" = { action = "scratchpad-toggle btop", repeat = false }
 "Mod+Alt+C" = { action = "scratchpad-toggle signal", repeat = false }
+"Mod+Slash" = { action = "scratchpad-toggle term", repeat = false }
 
 # ------------------------------------------------------------------------------
 # APP SHORTCUTS
