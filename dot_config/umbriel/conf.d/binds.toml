@@ -144,9 +144,9 @@
 "Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Alt+W" = { action = "spawn kwepaperpicker toggle", repeat = false }
 "Mod+Alt+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-# "Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher", repeat = false }
 # [ALT] Native Umbriel live window spread overview:
-"Alt+Tab" = { action = "overview-toggle spread", repeat = false }
+# "Alt+Tab" = { action = "overview-toggle spread", repeat = false }
 
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
