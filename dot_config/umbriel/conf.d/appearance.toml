@@ -2,6 +2,17 @@
 # Appearance, Layout & Animations
 # ==============================================================================
 
+[overview]
+zoom = 0.5
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+background_blur = true
+workspace_wallpaper = true
+shortcuts = true
+titles = true
+close_buttons = true
+shortcut_keys = "1234567890"
+
 [layout]
 mode = "dwindle"                          # Matches your Hyprland default; workspaces 1-3 override to scrolling below
 client_maximize = "edges"
