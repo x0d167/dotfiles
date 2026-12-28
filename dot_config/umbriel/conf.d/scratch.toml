@@ -14,7 +14,7 @@ proportional_size = true
 
 [[scratchpad]]
 name = "signal"
-spawn_when_empty = "signal"
+spawn_when_empty = "signal-desktop"
 hide_when_empty = true
 proportional_size = true
 
