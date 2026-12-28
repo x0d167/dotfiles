@@ -1,0 +1,3 @@
+dot_config/kitty/themes/**
+dot_config/kitty/symlink_current-theme.conf
+dot_config/umbriel/noctalia.toml
